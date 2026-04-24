@@ -1,0 +1,484 @@
+/* ============================================================
+   Greed Island: The Cards Matcher — style.css
+   Theme: Dark emerald / hunter gold / neon probability glows
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Rajdhani:wght@400;600;700&display=swap');
+
+/* ── Variables ─────────────────────────────────────────────── */
+:root {
+  --bg:           #050d0a;
+  --bg2:          #091510;
+  --surface:      #0d2016;
+  --border:       #1a4a2a;
+  --gold:         #c8a234;
+  --gold-light:   #f0c84a;
+  --green:        #00ff88;
+  --red:          #ff3355;
+  --card-back:    #0f2a1a;
+  --card-front:   #0a1f12;
+  --card-border:  #2a6040;
+  --card-matched: #0a2a18;
+  --text:         #d4e8cc;
+  --text-muted:   #5a8060;
+  --prob-green:   #00ff88;
+  --prob-yellow:  #ffd700;
+  --prob-red:     #ff4466;
+  --shadow:       0 0 30px rgba(0,200,80,0.12);
+}
+
+/* ── Reset ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(0,120,50,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(200,162,52,0.05) 0%, transparent 60%);
+}
+
+/* ── Layout ────────────────────────────────────────────────── */
+#app {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: 1fr 260px;
+  grid-template-areas:
+    "header header"
+    "main   sidebar";
+  min-height: 100vh;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 16px 24px;
+  gap: 16px;
+}
+
+/* ── Header ────────────────────────────────────────────────── */
+header {
+  grid-area: header;
+  text-align: center;
+  padding: 24px 0 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(200,162,52,0.5);
+  letter-spacing: 4px;
+}
+
+header p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 4px;
+  letter-spacing: 2px;
+}
+
+/* ── Main (grid area) ──────────────────────────────────────── */
+main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+}
+
+/* ── Score Panel ───────────────────────────────────────────── */
+#score-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 16px;
+}
+
+.score-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 72px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgba(0,0,0,0.3);
+  transition: background 0.3s;
+}
+
+.score-item.danger {
+  background: rgba(255,51,85,0.2);
+  border: 1px solid rgba(255,51,85,0.4);
+}
+
+.score-item.timer-critical .score-value {
+  color: var(--red);
+  animation: pulse 0.5s infinite alternate;
+}
+
+.score-label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.score-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+/* ── Controls ──────────────────────────────────────────────── */
+#controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  padding: 8px 20px;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  background: rgba(200,162,52,0.1);
+  color: var(--gold);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+button:hover {
+  background: rgba(200,162,52,0.25);
+  box-shadow: 0 0 12px rgba(200,162,52,0.3);
+}
+
+button#btn-start {
+  background: rgba(0,200,80,0.15);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+button#btn-start:hover {
+  background: rgba(0,200,80,0.3);
+  box-shadow: 0 0 16px rgba(0,200,80,0.3);
+}
+
+/* ── Card Grid ─────────────────────────────────────────────── */
+.card-grid-wrap {
+  position: relative;
+  flex: 1;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+  padding: 4px;
+}
+
+/* ── Card ───────────────────────────────────────────────────── */
+.card {
+  aspect-ratio: 3/4;
+  perspective: 800px;
+  cursor: pointer;
+  position: relative;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+  border-radius: 6px;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-back,
+.card-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--card-border);
+}
+
+/* Back face */
+.card-back {
+  background: var(--card-back);
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.card-back-pattern {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 6px,
+      rgba(0,200,80,0.04) 6px,
+      rgba(0,200,80,0.04) 12px
+    );
+  pointer-events: none;
+}
+
+.card-prob {
+  font-size: clamp(0.5rem, 1.5vw, 0.75rem);
+  font-weight: 700;
+  z-index: 1;
+  text-shadow: 0 0 8px currentColor;
+  letter-spacing: 0;
+}
+
+/* Front face */
+.card-front {
+  background: var(--card-front);
+  transform: rotateY(180deg);
+  font-size: clamp(1rem, 2.5vw, 1.8rem);
+}
+
+/* States */
+.card.matched .card-inner {
+  box-shadow: 0 0 14px rgba(0,255,136,0.4);
+}
+
+.card.matched .card-front {
+  background: var(--card-matched);
+  border-color: var(--green);
+}
+
+.card.selected .card-back {
+  border-color: var(--gold);
+  box-shadow: 0 0 12px rgba(200,162,52,0.5);
+}
+
+.card.hint-glow .card-back {
+  border-color: var(--prob-green);
+  box-shadow: 0 0 16px rgba(0,255,136,0.6);
+  animation: hintPulse 0.8s infinite alternate;
+}
+
+.card:hover:not(.flipped) .card-back {
+  border-color: rgba(200,162,52,0.5);
+  transform: translateY(-2px);
+}
+
+.card.nen-flip .card-inner {
+  animation: nenFlip 0.8s ease;
+}
+
+/* ── Sidebar ────────────────────────────────────────────────── */
+aside {
+  grid-area: sidebar;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+/* ── Probability Panel ─────────────────────────────────────── */
+#prob-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  min-height: 200px;
+}
+
+.prob-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.85rem;
+  color: var(--gold);
+  margin-bottom: 6px;
+  letter-spacing: 2px;
+}
+
+.prob-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.prob-subtitle span {
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+.prob-idle {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  text-align: center;
+  margin-top: 30px;
+}
+
+.prob-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+}
+
+.prob-label {
+  width: 58px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.prob-bar-wrap {
+  flex: 1;
+  height: 6px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.prob-bar {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+.prob-val {
+  width: 36px;
+  text-align: right;
+  font-weight: 700;
+}
+
+/* ── Hisoka Quote ───────────────────────────────────────────── */
+#hisoka-quote {
+  background: rgba(200,162,52,0.05);
+  border: 1px solid rgba(200,162,52,0.2);
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+#hisoka-quote strong {
+  color: var(--gold);
+  font-style: normal;
+}
+
+/* ── Game Overlay ───────────────────────────────────────────── */
+#overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5,13,10,0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  border-radius: 8px;
+  gap: 16px;
+  backdrop-filter: blur(4px);
+}
+
+#overlay.hidden { display: none; }
+
+#overlay-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  color: var(--gold);
+  text-shadow: 0 0 30px rgba(200,162,52,0.6);
+}
+
+#overlay.win #overlay-title { color: var(--green); text-shadow: 0 0 30px rgba(0,255,136,0.5); }
+#overlay.lose #overlay-title { color: var(--red); text-shadow: 0 0 30px rgba(255,51,85,0.5); }
+
+#overlay-msg {
+  text-align: center;
+  color: var(--text);
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+#overlay-msg small { color: var(--text-muted); font-size: 0.85rem; }
+
+/* ── Nen Alert ──────────────────────────────────────────────── */
+#nen-alert {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,51,85,0.15);
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  z-index: 200;
+  animation: slideDown 0.3s ease;
+  text-align: center;
+}
+
+#nen-alert.hidden { display: none; }
+
+/* ── Animations ─────────────────────────────────────────────── */
+@keyframes pulse {
+  from { opacity: 1; }
+  to   { opacity: 0.4; }
+}
+
+@keyframes hintPulse {
+  from { box-shadow: 0 0 10px rgba(0,255,136,0.4); }
+  to   { box-shadow: 0 0 22px rgba(0,255,136,0.9); }
+}
+
+@keyframes nenFlip {
+  0%   { transform: rotateY(0deg); border-color: var(--red); }
+  50%  { transform: rotateY(90deg); }
+  100% { transform: rotateY(0deg); }
+}
+
+@keyframes slideDown {
+  from { transform: translateX(-50%) translateY(-20px); opacity: 0; }
+  to   { transform: translateX(-50%) translateY(0); opacity: 1; }
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  #app {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "main"
+      "sidebar";
+  }
+
+  aside {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  #prob-panel { flex: 1; min-width: 200px; }
+  #hisoka-quote { flex: 1; min-width: 200px; }
+}
+
+@media (max-width: 600px) {
+  .card-grid {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+  }
+}

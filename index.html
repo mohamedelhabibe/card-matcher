@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Greed Island: The Cards Matcher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- Header -->
+  <header>
+    <h1>⚡ GREED ISLAND: THE CARDS MATCHER</h1>
+    <p>CHALLENGE 01 — 67TH FLOOR — CENTRAL TOWER</p>
+  </header>
+
+  <!-- Main Game Area -->
+  <main>
+    <!-- Score Bar -->
+    <div id="score-panel"></div>
+
+    <!-- Controls -->
+    <div id="controls">
+      <button id="btn-start">▶ START GAME</button>
+      <button id="btn-hint">💡 Hint: OFF</button>
+      <button id="btn-restart">↺ RESTART</button>
+    </div>
+
+    <!-- Card Grid + Game Overlay -->
+    <div class="card-grid-wrap">
+      <div id="card-grid"></div>
+
+      <!-- Start / Win / Lose overlay -->
+      <div id="overlay">
+        <div id="overlay-title">GREED ISLAND</div>
+        <div id="overlay-msg"></div>
+        <button id="btn-start-overlay" onclick="document.getElementById('btn-start').click()">
+          ▶ ENTER THE ROOM
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Sidebar -->
+  <aside>
+    <!-- Probability Scan Panel -->
+    <div id="prob-panel"></div>
+
+    <!-- Hisoka Quote -->
+    <div id="hisoka-quote">
+      <strong>"Probability is not destiny.</strong><br>
+      The 93% card still fails 7% of the time.<br>
+      Trust nothing."<br><br>
+      <strong>— Hisoka Morow</strong>
+    </div>
+  </aside>
+
+</div>
+
+<!-- Nen Interference Alert -->
+<div id="nen-alert" class="hidden">
+  🩸 HISOKA'S NEN INTERFERENCE!<br>
+  <small>A matched card has been flipped back.</small>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
